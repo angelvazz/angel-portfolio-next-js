@@ -3,39 +3,78 @@
 import React, { useRef, useState, MouseEvent } from "react";
 import Image from "next/image";
 
-const skills = [
-  "js",
-  "ts",
-  "react",
-  "nextjs",
-  "html",
-  "css",
-  "materialui",
-  "bootstrap",
-  "tailwind",
-  "nodejs",
-  "express",
-  "graphql",
-  "python",
-  "jest",
-  "dynamodb",
-  "postgresql",
-  "mongodb",
-  "firebase",
-  "postman",
-  "aws",
-  "terraform",
-  "docker",
-  "webpack",
-  "vite",
-  "git",
+interface Skill {
+  icon: string;
+  name: string;
+}
+
+interface SkillGroup {
+  title: string;
+  skills: Skill[];
+  details: string;
+}
+
+const skillGroups: SkillGroup[] = [
+  {
+    title: "Backend",
+    skills: [
+      { icon: "cs", name: "C#" },
+      { icon: "dotnet", name: ".NET" },
+      { icon: "nodejs", name: "Node.js" },
+      { icon: "express", name: "Express.js" },
+      { icon: "graphql", name: "GraphQL" },
+    ],
+    details:
+      "ASP.NET Core Web API · REST APIs · LINQ · Worker Services · Console Apps · Motoko",
+  },
+  {
+    title: "Frontend",
+    skills: [
+      { icon: "react", name: "React" },
+      { icon: "ts", name: "TypeScript" },
+      { icon: "nextjs", name: "Next.js" },
+      { icon: "js", name: "JavaScript" },
+      { icon: "redux", name: "Redux" },
+      { icon: "html", name: "HTML" },
+      { icon: "css", name: "CSS" },
+      { icon: "tailwind", name: "Tailwind CSS" },
+      { icon: "materialui", name: "Material UI" },
+      { icon: "bootstrap", name: "Bootstrap" },
+    ],
+    details: "React Native · TanStack Query · Modular Frontend Architecture",
+  },
+  {
+    title: "Cloud & DevOps",
+    skills: [
+      { icon: "aws", name: "AWS" },
+      { icon: "azure", name: "Azure" },
+      { icon: "docker", name: "Docker" },
+      { icon: "terraform", name: "Terraform" },
+      { icon: "git", name: "Git" },
+      { icon: "githubactions", name: "GitHub Actions" },
+      { icon: "webpack", name: "Webpack" },
+      { icon: "vite", name: "Vite" },
+    ],
+    details:
+      "AWS Lambda · EC2 · S3 · Azure Virtual Machines · Azure App Service · Azure Functions · Serverless Framework · CI/CD",
+  },
+  {
+    title: "Databases & Testing",
+    skills: [
+      { icon: "postgres", name: "PostgreSQL" },
+      { icon: "mongodb", name: "MongoDB" },
+      { icon: "dynamodb", name: "DynamoDB" },
+      { icon: "jest", name: "Jest" },
+    ],
+    details: "Microsoft SQL Server · xUnit · NUnit · Bruno API Testing",
+  },
 ];
 
 const SkillIcon = ({
-  iconName,
+  skill,
   mousePosition,
 }: {
-  iconName: string;
+  skill: Skill;
   mousePosition: { x: number; y: number } | null;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,21 +91,24 @@ const SkillIcon = ({
     );
   })();
 
-  const scale = distance < 100 ? 1 + ((100 - distance) / 100) * 0.75 : 1;
+  const scale = distance < 100 ? 1 + ((100 - distance) / 100) * 0.55 : 1;
 
   return (
-    <div
-      ref={ref}
-      className="flex items-center justify-center transition-transform duration-150 ease-out"
-      style={{ transform: `scale(${scale})` }}
-    >
-      <Image
-        src={`https://skillicons.dev/icons?i=${iconName}`}
-        alt={`${iconName} icon`}
-        width={64}
-        height={64}
-        className="pointer-events-none"
-      />
+    <div className="flex w-[84px] flex-col items-center gap-2 text-center">
+      <div
+        ref={ref}
+        className="flex h-16 items-center justify-center transition-transform duration-150 ease-out"
+        style={{ transform: `scale(${scale})` }}
+      >
+        <Image
+          src={`https://skillicons.dev/icons?i=${skill.icon}`}
+          alt=""
+          width={56}
+          height={56}
+          className="pointer-events-none"
+        />
+      </div>
+      <span className="text-xs text-gray-300">{skill.name}</span>
     </div>
   );
 };
@@ -88,20 +130,49 @@ export const SkillsSection = () => {
   return (
     <section id="habilidades" className="py-20">
       <h2 className="text-5xl font-bold text-white mb-16 text-center">
-        Skills & Tools
+        Skills &amp; Tools
       </h2>
-      <div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="flex flex-wrap gap-6 justify-center items-center"
-      >
-        {skills.map((skill) => (
-          <SkillIcon
-            key={skill}
-            iconName={skill}
-            mousePosition={mousePosition}
-          />
+      <div className="space-y-12">
+        {skillGroups.map((group) => (
+          <div key={group.title} className="text-center">
+            <h3 className="mb-6 text-2xl font-semibold text-blue-400">
+              {group.title}
+            </h3>
+            <div
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              className="flex flex-wrap gap-x-3 gap-y-6 justify-center items-start"
+            >
+              {group.skills.map((skill) => (
+                <SkillIcon
+                  key={skill.icon}
+                  skill={skill}
+                  mousePosition={mousePosition}
+                />
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-gray-400">
+              {group.details}
+            </p>
+          </div>
         ))}
+        <div className="text-center">
+          <h3 className="mb-3 text-2xl font-semibold text-blue-400">
+            Software Architecture &amp; Security
+          </h3>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Clean Architecture · SOLID · Dependency Injection · Microservices ·
+            Serverless Architecture · JWT · OAuth 2.0 · SSO/SAML
+          </p>
+        </div>
+        <div className="text-center">
+          <h3 className="mb-3 text-2xl font-semibold text-blue-400">
+            AI-Assisted Development
+          </h3>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Cursor · Claude Code
+          </p>
+        </div>
       </div>
     </section>
   );

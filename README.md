@@ -2,7 +2,7 @@
 
 ![Portfolio Screenshot](./screenshot/portfolio-screenshot.png)
 
-Welcome to the repository for my personal portfolio. This is a fully interactive website built from the ground up to showcase my skills, professional experience, and key projects as a Full Stack Developer.
+Welcome to the repository for my personal portfolio. This is a fully interactive website built from the ground up to showcase my skills, professional experience, and key projects as a Full Stack Engineer focused on C#/.NET, React, TypeScript, AWS, and Microsoft Azure. The portfolio reflects 5+ years of software development experience across enterprise CRM and ERP systems, professional networking platforms, and cloud applications.
 
 **🚀 Live Demo:** **[angelvazz.github.io/angel-portfolio-next-js/](https://angelvazz.github.io/angel-portfolio-next-js/)**
 
@@ -64,7 +64,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ---
 
-### 部署 (Deployment)
+### 🚀 Deployment
 
 This site is automatically deployed to [**GitHub Pages**](https://pages.github.com/). The deployment process is handled by a custom GitHub Actions workflow defined in the `.github/workflows/deploy.yml` file.
 
@@ -76,3 +76,4 @@ Every push to the `main` branch triggers a new build and deployment, ensuring th
 
 - **GitHub Profile:** [@angelvazz](https://github.com/angelvazz)
 - **LinkedIn:** [Angel Mario Vazquez](https://www.linkedin.com/in/angel-mario-vazquez/)
+

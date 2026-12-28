@@ -109,18 +109,27 @@ export const HeroSection = () => {
           Angel Mario Vazquez
         </h1>
         <h2 className="text-2xl md:text-3xl font-semibold text-blue-400 mt-2">
-          Full Stack Developer
+          Full Stack Software Engineer
         </h2>
+        <p className="mt-3 text-base md:text-lg font-medium text-gray-300">
+          C# / .NET · React · TypeScript · AWS · Azure
+        </p>
         <p className="mt-6 text-lg max-w-2xl text-gray-400 mx-auto">
-        Full Stack Engineer with 6+ years of experience building enterprise-grade cloud applications. Experienced in AWS serverless and containerized architectures (ECS), SQL-based backend systems, and scalable frontend design using React and TypeScript. Strong background in cloud-native solutions, system modernization, and high-precision financial workflows.
+          Full Stack Engineer with 5+ years of software development experience
+          across enterprise CRM and ERP systems, professional networking
+          platforms, and cloud applications. I build React and TypeScript
+          interfaces, C#/.NET services with ASP.NET Core, and REST APIs.
+          My experience includes frontend architecture, application
+          modernization, infrastructure as code, and API performance optimization.
         </p>
         <a
-          href="/angel-portfolio-next-js/#proyectos"
+          href="#proyectos"
           className="mt-8 inline-block bg-blue-600 text-white font-bold py-3 px-6 rounded-lg w-fit hover:bg-blue-700 transition-colors"
         >
-          Watch my Projects
+          View My Projects
         </a>
       </div>
     </section>
   );
 };
+
